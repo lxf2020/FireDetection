@@ -1,0 +1,28 @@
+
+# AC010摄像头DLL依赖问题解决方案指南
+
+## 问题分析
+- libiruvc.dll 加载失败，错误代码126
+- 缺少MSVCR140.dll等Visual C++运行时组件
+- 可能还缺少其他USB相关依赖
+
+## 解决方案
+
+### 1. 安装Visual C++ Redistributable
+请安装以下Visual C++运行时组件：
+- Visual C++ Redistributable for Visual Studio 2015-2022
+  https://learn.microsoft.com/en-US/cpp/windows/latest-supported-vc-redist?view=msvc-170
+
+### 2. 检查USB驱动
+确保USB摄像头驱动正确安装
+
+### 3. 使用官方预编译程序
+直接使用AC010_256_SDK_win.exe程序，它包含所有必要依赖
+
+### 4. OpenCV替代方案
+使用OpenCV直接访问UVC设备
+
+### 5. 其他可能的解决方案
+- 将所有DLL文件复制到系统目录(System32)
+- 检查杀毒软件是否阻止了DLL加载
+- 尝试以管理员权限运行程序
